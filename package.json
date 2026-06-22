@@ -1,0 +1,28 @@
+{
+  "name": "soa-clinic-microservices",
+  "version": "1.0.0",
+  "description": "Projet backend microservices Node.js avec API Gateway REST/GraphQL, gRPC, Kafka et SQLite3.",
+  "main": "index.js",
+  "scripts": {
+    "gateway": "node api-gateway/src/server.js",
+    "service:patients": "node services/patient-service/src/server.js",
+    "service:appointments": "node services/appointment-service/src/server.js",
+    "service:billing": "node services/billing-service/src/server.js",
+    "service:notifications": "node services/notification-service/src/server.js",
+    "start:all": "concurrently -n patients,appointments,billing,notifications,gateway -c blue,cyan,magenta,yellow,green \"npm run service:patients\" \"npm run service:appointments\" \"npm run service:billing\" \"npm run service:notifications\" \"npm run gateway\""
+  },
+  "dependencies": {
+    "@apollo/server": "^4.11.3",
+    "@grpc/grpc-js": "^1.12.5",
+    "@grpc/proto-loader": "^0.7.13",
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "graphql": "^16.10.0",
+    "kafkajs": "^2.2.4",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

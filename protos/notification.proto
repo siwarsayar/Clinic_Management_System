@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package clinic;
+
+service NotificationService {
+  rpc CreateNotification (CreateNotificationRequest) returns (Notification);
+  rpc ListNotifications (ListNotificationsRequest) returns (NotificationList);
+  rpc MarkNotificationRead (NotificationIdRequest) returns (Notification);
+}
+
+message Notification {
+  int32 id = 1;
+  int32 patient_id = 2;
+  string type = 3;
+  string message = 4;
+  bool read = 5;
+  string created_at = 6;
+}
+
+message CreateNotificationRequest {
+  int32 patient_id = 1;
+  string type = 2;
+  string message = 3;
+}
+
+message NotificationIdRequest {
+  int32 id = 1;
+}
+
+message ListNotificationsRequest {
+  int32 patient_id = 1;
+}
+
+message NotificationList {
+  repeated Notification notifications = 1;
+}

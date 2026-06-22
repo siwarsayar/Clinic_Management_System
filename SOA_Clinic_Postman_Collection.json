@@ -1,0 +1,1750 @@
+{
+  "info": {
+    "_postman_id": "8f86f3b0-2b2a-4db5-90ae-db2c918ef930",
+    "name": "SOA Clinic Microservices API",
+    "description": "Collection Postman pour l'application SOA Clinic Microservices (REST et GraphQL). Cette collection contient tous les points de terminaison avec des données d'entrée (inputs) prédéfinies et des exemples de réponses (outputs) attendus.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "REST API",
+      "item": [
+        {
+          "name": "System",
+          "item": [
+            {
+              "name": "Health Check",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/health",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "health"
+                  ]
+                },
+                "description": "Vérifie l'état de santé de l'API Gateway et des services connectés."
+              },
+              "response": [
+                {
+                  "name": "Health Check Status UP",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/api/health",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "health"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": \"UP\",\n  \"gateway\": \"REST + GraphQL\",\n  \"grpc\": \"enabled\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Patients",
+          "item": [
+            {
+              "name": "Create Patient",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"full_name\": \"Siwar Ben Ali\",\n  \"email\": \"siwar@example.com\",\n  \"phone\": \"22111222\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/patients",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "patients"
+                  ]
+                },
+                "description": "Crée un nouveau patient dans la base de données SQLite du service patient."
+              },
+              "response": [
+                {
+                  "name": "Patient Created Successfully",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"full_name\": \"Siwar Ben Ali\",\n  \"email\": \"siwar@example.com\",\n  \"phone\": \"22111222\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:3000/api/patients",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "patients"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1,\n  \"full_name\": \"Siwar Ben Ali\",\n  \"email\": \"siwar@example.com\",\n  \"phone\": \"22111222\",\n  \"created_at\": \"2026-06-19T22:20:00.000Z\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "List Patients",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/patients",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "patients"
+                  ]
+                },
+                "description": "Récupère la liste de tous les patients enregistrés."
+              },
+              "response": [
+                {
+                  "name": "List of Patients",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/api/patients",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "patients"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"patients\": [\n    {\n      \"id\": 1,\n      \"full_name\": \"Siwar Ben Ali\",\n      \"email\": \"siwar@example.com\",\n      \"phone\": \"22111222\",\n      \"created_at\": \"2026-06-19T22:20:00.000Z\"\n    }\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "Get Patient by ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/patients/1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "patients",
+                    "1"
+                  ]
+                },
+                "description": "Récupère les détails d'un patient spécifique par son identifiant unique."
+              },
+              "response": [
+                {
+                  "name": "Patient Found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/api/patients/1",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "patients",
+                        "1"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1,\n  \"full_name\": \"Siwar Ben Ali\",\n  \"email\": \"siwar@example.com\",\n  \"phone\": \"22111222\",\n  \"created_at\": \"2026-06-19T22:20:00.000Z\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Update Patient",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"full_name\": \"Siwar Ben Ali Modifié\",\n  \"email\": \"siwar.modified@example.com\",\n  \"phone\": \"99888777\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/patients/1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "patients",
+                    "1"
+                  ]
+                },
+                "description": "Modifie les informations d'un patient existant."
+              },
+              "response": [
+                {
+                  "name": "Patient Updated Successfully",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"full_name\": \"Siwar Ben Ali Modifié\",\n  \"email\": \"siwar.modified@example.com\",\n  \"phone\": \"99888777\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:3000/api/patients/1",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "patients",
+                        "1"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1,\n  \"full_name\": \"Siwar Ben Ali Modifié\",\n  \"email\": \"siwar.modified@example.com\",\n  \"phone\": \"99888777\",\n  \"created_at\": \"2026-06-19T22:20:00.000Z\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Delete Patient",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/patients/1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "patients",
+                    "1"
+                  ]
+                },
+                "description": "Supprime un patient spécifique de la base de données."
+              },
+              "response": [
+                {
+                  "name": "Patient Deleted Successfully",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/api/patients/1",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "patients",
+                        "1"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Patient supprimé avec succès\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Appointments",
+          "item": [
+            {
+              "name": "Create Appointment",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient_id\": 1,\n  \"doctor_name\": \"Dr Gontara\",\n  \"specialty\": \"cardiologie\",\n  \"scheduled_at\": \"2026-06-20T09:00:00Z\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/appointments",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "appointments"
+                  ]
+                },
+                "description": "Crée un rendez-vous pour un patient. Cela déclenche également un événement Kafka `appointment.created` qui va générer automatiquement une facture dans le service de facturation et envoyer des notifications."
+              },
+              "response": [
+                {
+                  "name": "Appointment Created Successfully",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"patient_id\": 1,\n  \"doctor_name\": \"Dr Gontara\",\n  \"specialty\": \"cardiologie\",\n  \"scheduled_at\": \"2026-06-20T09:00:00Z\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:3000/api/appointments",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "appointments"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1,\n  \"patient_id\": 1,\n  \"doctor_name\": \"Dr Gontara\",\n  \"specialty\": \"cardiologie\",\n  \"scheduled_at\": \"2026-06-20T09:00:00Z\",\n  \"status\": \"PENDING\",\n  \"created_at\": \"2026-06-19T22:21:00.000Z\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "List Appointments",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/appointments?patient_id=1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "appointments"
+                  ],
+                  "query": [
+                    {
+                      "key": "patient_id",
+                      "value": "1",
+                      "description": "Filtre optionnel par identifiant du patient. Mettre à 0 ou enlever le paramètre pour lister tous les rendez-vous."
+                    }
+                  ]
+                },
+                "description": "Récupère les rendez-vous avec un filtre optionnel par patient."
+              },
+              "response": [
+                {
+                  "name": "List of Appointments",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/api/appointments?patient_id=1",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "appointments"
+                      ],
+                      "query": [
+                        {
+                          "key": "patient_id",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"appointments\": [\n    {\n      \"id\": 1,\n      \"patient_id\": 1,\n      \"doctor_name\": \"Dr Gontara\",\n      \"specialty\": \"cardiologie\",\n      \"scheduled_at\": \"2026-06-20T09:00:00Z\",\n      \"status\": \"PENDING\",\n      \"created_at\": \"2026-06-19T22:21:00.000Z\"\n    }\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "Get Appointment by ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/appointments/1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1"
+                  ]
+                },
+                "description": "Récupère les détails d'un rendez-vous par son identifiant unique."
+              },
+              "response": [
+                {
+                  "name": "Appointment Found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/api/appointments/1",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1,\n  \"patient_id\": 1,\n  \"doctor_name\": \"Dr Gontara\",\n  \"specialty\": \"cardiologie\",\n  \"scheduled_at\": \"2026-06-20T09:00:00Z\",\n  \"status\": \"PENDING\",\n  \"created_at\": \"2026-06-19T22:21:00.000Z\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Update Appointment Status",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"CONFIRMED\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/appointments/1/status",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1",
+                    "status"
+                  ]
+                },
+                "description": "Met à jour le statut d'un rendez-vous (ex: PENDING, CONFIRMED, CANCELLED)."
+              },
+              "response": [
+                {
+                  "name": "Status Updated Successfully",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"status\": \"CONFIRMED\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:3000/api/appointments/1/status",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1",
+                        "status"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1,\n  \"patient_id\": 1,\n  \"doctor_name\": \"Dr Gontara\",\n  \"specialty\": \"cardiologie\",\n  \"scheduled_at\": \"2026-06-20T09:00:00Z\",\n  \"status\": \"CONFIRMED\",\n  \"created_at\": \"2026-06-19T22:21:00.000Z\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Delete Appointment",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/appointments/1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "appointments",
+                    "1"
+                  ]
+                },
+                "description": "Supprime un rendez-vous."
+              },
+              "response": [
+                {
+                  "name": "Appointment Deleted Successfully",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/api/appointments/1",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "appointments",
+                        "1"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Rendez-vous supprimé avec succès\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Invoices",
+          "item": [
+            {
+              "name": "Create Invoice Manually",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient_id\": 1,\n  \"appointment_id\": 1,\n  \"amount\": 80.0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/invoices",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "invoices"
+                  ]
+                },
+                "description": "Permet de créer manuellement une facture si nécessaire."
+              },
+              "response": [
+                {
+                  "name": "Invoice Created",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"patient_id\": 1,\n  \"appointment_id\": 1,\n  \"amount\": 80.0\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:3000/api/invoices",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "invoices"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1,\n  \"appointment_id\": 1,\n  \"patient_id\": 1,\n  \"amount\": 80.0,\n  \"status\": \"UNPAID\",\n  \"created_at\": \"2026-06-19T22:21:05.000Z\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "List Invoices",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/invoices?patient_id=1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "invoices"
+                  ],
+                  "query": [
+                    {
+                      "key": "patient_id",
+                      "value": "1",
+                      "description": "Filtre optionnel par identifiant du patient."
+                    }
+                  ]
+                },
+                "description": "Récupère les factures du service Billing, filtrables par identifiant de patient."
+              },
+              "response": [
+                {
+                  "name": "List of Invoices",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/api/invoices?patient_id=1",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "invoices"
+                      ],
+                      "query": [
+                        {
+                          "key": "patient_id",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"invoices\": [\n    {\n      \"id\": 1,\n      \"appointment_id\": 1,\n      \"patient_id\": 1,\n      \"amount\": 80.0,\n      \"status\": \"UNPAID\",\n      \"created_at\": \"2026-06-19T22:21:05.000Z\"\n    }\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "Get Invoice by ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/invoices/1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "invoices",
+                    "1"
+                  ]
+                },
+                "description": "Consulter les détails d'une facture spécifique."
+              },
+              "response": [
+                {
+                  "name": "Invoice Found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/api/invoices/1",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "invoices",
+                        "1"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1,\n  \"appointment_id\": 1,\n  \"patient_id\": 1,\n  \"amount\": 80.0,\n  \"status\": \"UNPAID\",\n  \"created_at\": \"2026-06-19T22:21:05.000Z\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Mark Invoice Paid",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/invoices/1/pay",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "invoices",
+                    "1",
+                    "pay"
+                  ]
+                },
+                "description": "Marque une facture comme payée (status passe à PAID). Déclenche aussi indirectement une notification de confirmation."
+              },
+              "response": [
+                {
+                  "name": "Invoice Marked Paid Successfully",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/api/invoices/1/pay",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "invoices",
+                        "1",
+                        "pay"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1,\n  \"appointment_id\": 1,\n  \"patient_id\": 1,\n  \"amount\": 80.0,\n  \"status\": \"PAID\",\n  \"created_at\": \"2026-06-19T22:21:05.000Z\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Notifications",
+          "item": [
+            {
+              "name": "Create Notification Manually",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patient_id\": 1,\n  \"type\": \"INFO\",\n  \"message\": \"Votre compte a été configuré avec succès.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/notifications",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "notifications"
+                  ]
+                },
+                "description": "Crée une notification manuellement pour un patient."
+              },
+              "response": [
+                {
+                  "name": "Notification Created Successfully",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"patient_id\": 1,\n  \"type\": \"INFO\",\n  \"message\": \"Votre compte a été configuré avec succès.\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:3000/api/notifications",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "notifications"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1,\n  \"patient_id\": 1,\n  \"type\": \"INFO\",\n  \"message\": \"Votre compte a été configuré avec succès.\",\n  \"read\": false,\n  \"created_at\": \"2026-06-19T22:22:00.000Z\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "List Notifications",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/notifications?patient_id=1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "notifications"
+                  ],
+                  "query": [
+                    {
+                      "key": "patient_id",
+                      "value": "1",
+                      "description": "Filtre optionnel par identifiant du patient."
+                    }
+                  ]
+                },
+                "description": "Lister les notifications du patient."
+              },
+              "response": [
+                {
+                  "name": "List of Notifications",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/api/notifications?patient_id=1",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "notifications"
+                      ],
+                      "query": [
+                        {
+                          "key": "patient_id",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"notifications\": [\n    {\n      \"id\": 1,\n      \"patient_id\": 1,\n      \"type\": \"INFO\",\n      \"message\": \"Votre compte a été configuré avec succès.\",\n      \"read\": false,\n      \"created_at\": \"2026-06-19T22:22:00.000Z\"\n    }\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "Mark Notification Read",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/notifications/1/read",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "notifications",
+                    "1",
+                    "read"
+                  ]
+                },
+                "description": "Marquer une notification comme lue."
+              },
+              "response": [
+                {
+                  "name": "Notification Marked Read",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/api/notifications/1/read",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "3000",
+                      "path": [
+                        "api",
+                        "notifications",
+                        "1",
+                        "read"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1,\n  \"patient_id\": 1,\n  \"type\": \"INFO\",\n  \"message\": \"Votre compte a été configuré avec succès.\",\n  \"read\": true,\n  \"created_at\": \"2026-06-19T22:22:00.000Z\"\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GraphQL API",
+      "item": [
+        {
+          "name": "Get Patients List (With nested Relations)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query {\n  patients {\n    id\n    full_name\n    email\n    phone\n    created_at\n    appointments {\n      id\n      doctor_name\n      specialty\n      scheduled_at\n      status\n    }\n    invoices {\n      id\n      amount\n      status\n    }\n    notifications {\n      id\n      message\n      read\n    }\n  }\n}",
+                "variables": ""
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/graphql",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": "Récupère tous les patients avec leurs rendez-vous, factures, et notifications en une seule requête grâce à GraphQL."
+          },
+          "response": [
+            {
+              "name": "GraphQL Patients Query Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "graphql",
+                  "graphql": {
+                    "query": "query {\n  patients {\n    id\n    full_name\n    email\n    phone\n    created_at\n    appointments {\n      id\n      doctor_name\n      specialty\n      scheduled_at\n      status\n    }\n    invoices {\n      id\n      amount\n      status\n    }\n    notifications {\n      id\n      message\n      read\n    }\n  }\n}",
+                    "variables": ""
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/graphql",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "graphql"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"patients\": [\n      {\n        \"id\": 1,\n        \"full_name\": \"Siwar Ben Ali\",\n        \"email\": \"siwar@example.com\",\n        \"phone\": \"22111222\",\n        \"created_at\": \"2026-06-19T22:20:00.000Z\",\n        \"appointments\": [\n          {\n            \"id\": 1,\n            \"doctor_name\": \"Dr Gontara\",\n            \"specialty\": \"cardiologie\",\n            \"scheduled_at\": \"2026-06-20T09:00:00Z\",\n            \"status\": \"PENDING\"\n          }\n        ],\n        \"invoices\": [\n          {\n            \"id\": 1,\n            \"amount\": 80,\n            \"status\": \"UNPAID\"\n          }\n        ],\n        \"notifications\": [\n          {\n            \"id\": 1,\n            \"message\": \"Votre compte a été configuré avec succès.\",\n            \"read\": false\n          }\n        ]\n      }\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Single Patient by ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query GetPatient($id: Int!) {\n  patient(id: $id) {\n    id\n    full_name\n    email\n    phone\n    appointments {\n      id\n      doctor_name\n      status\n    }\n  }\n}",
+                "variables": "{\n  \"id\": 1\n}"
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/graphql",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": "Récupère les informations d'un seul patient par son identifiant unique."
+          },
+          "response": [
+            {
+              "name": "GraphQL Single Patient Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "graphql",
+                  "graphql": {
+                    "query": "query GetPatient($id: Int!) {\n  patient(id: $id) {\n    id\n    full_name\n    email\n    phone\n    appointments {\n      id\n      doctor_name\n      status\n    }\n  }\n}",
+                    "variables": "{\n  \"id\": 1\n}"
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/graphql",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "graphql"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"patient\": {\n      \"id\": 1,\n      \"full_name\": \"Siwar Ben Ali\",\n      \"email\": \"siwar@example.com\",\n      \"phone\": \"22111222\",\n      \"appointments\": [\n        {\n          \"id\": 1,\n          \"doctor_name\": \"Dr Gontara\",\n          \"status\": \"PENDING\"\n        }\n      ]\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Patient (Mutation)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation CreatePatient($full_name: String!, $email: String!, $phone: String!) {\n  createPatient(full_name: $full_name, email: $email, phone: $phone) {\n    id\n    full_name\n    email\n    phone\n    created_at\n  }\n}",
+                "variables": "{\n  \"full_name\": \"Siwar Ben Ali\",\n  \"email\": \"siwar@example.com\",\n  \"phone\": \"22111222\"\n}"
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/graphql",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": "Crée un patient via GraphQL."
+          },
+          "response": [
+            {
+              "name": "GraphQL Create Patient Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "graphql",
+                  "graphql": {
+                    "query": "mutation CreatePatient($full_name: String!, $email: String!, $phone: String!) {\n  createPatient(full_name: $full_name, email: $email, phone: $phone) {\n    id\n    full_name\n    email\n    phone\n    created_at\n  }\n}",
+                    "variables": "{\n  \"full_name\": \"Siwar Ben Ali\",\n  \"email\": \"siwar@example.com\",\n  \"phone\": \"22111222\"\n}"
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/graphql",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "graphql"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"createPatient\": {\n      \"id\": 1,\n      \"full_name\": \"Siwar Ben Ali\",\n      \"email\": \"siwar@example.com\",\n      \"phone\": \"22111222\",\n      \"created_at\": \"2026-06-19T22:20:00.000Z\"\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Appointment (Mutation)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation CreateAppointment($patient_id: Int!, $doctor_name: String!, $specialty: String!, $scheduled_at: String!) {\n  createAppointment(patient_id: $patient_id, doctor_name: $doctor_name, specialty: $specialty, scheduled_at: $scheduled_at) {\n    id\n    status\n    scheduled_at\n    doctor_name\n  }\n}",
+                "variables": "{\n  \"patient_id\": 1,\n  \"doctor_name\": \"Dr Gontara\",\n  \"specialty\": \"cardiologie\",\n  \"scheduled_at\": \"2026-06-20T09:00:00Z\"\n}"
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/graphql",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": "Crée un rendez-vous via GraphQL."
+          },
+          "response": [
+            {
+              "name": "GraphQL Create Appointment Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "graphql",
+                  "graphql": {
+                    "query": "mutation CreateAppointment($patient_id: Int!, $doctor_name: String!, $specialty: String!, $scheduled_at: String!) {\n  createAppointment(patient_id: $patient_id, doctor_name: $doctor_name, specialty: $specialty, scheduled_at: $scheduled_at) {\n    id\n    status\n    scheduled_at\n    doctor_name\n  }\n}",
+                    "variables": "{\n  \"patient_id\": 1,\n  \"doctor_name\": \"Dr Gontara\",\n  \"specialty\": \"cardiologie\",\n  \"scheduled_at\": \"2026-06-20T09:00:00Z\"\n}"
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/graphql",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "graphql"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"createAppointment\": {\n      \"id\": 1,\n      \"status\": \"PENDING\",\n      \"scheduled_at\": \"2026-06-20T09:00:00Z\",\n      \"doctor_name\": \"Dr Gontara\"\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Appointment Status (Mutation)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation UpdateAppointmentStatus($id: Int!, $status: String!) {\n  updateAppointmentStatus(id: $id, status: $status) {\n    id\n    status\n  }\n}",
+                "variables": "{\n  \"id\": 1,\n  \"status\": \"CONFIRMED\"\n}"
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/graphql",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": "Modifie le statut d'un rendez-vous via GraphQL."
+          },
+          "response": [
+            {
+              "name": "GraphQL Update Status Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "graphql",
+                  "graphql": {
+                    "query": "mutation UpdateAppointmentStatus($id: Int!, $status: String!) {\n  updateAppointmentStatus(id: $id, status: $status) {\n    id\n    status\n  }\n}",
+                    "variables": "{\n  \"id\": 1,\n  \"status\": \"CONFIRMED\"\n}"
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/graphql",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "graphql"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"updateAppointmentStatus\": {\n      \"id\": 1,\n      \"status\": \"CONFIRMED\"\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mark Invoice Paid (Mutation)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation MarkInvoicePaid($id: Int!) {\n  markInvoicePaid(id: $id) {\n    id\n    status\n  }\n}",
+                "variables": "{\n  \"id\": 1\n}"
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/graphql",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": "Marque une facture comme payée via GraphQL."
+          },
+          "response": [
+            {
+              "name": "GraphQL Pay Invoice Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "graphql",
+                  "graphql": {
+                    "query": "mutation MarkInvoicePaid($id: Int!) {\n  markInvoicePaid(id: $id) {\n    id\n    status\n  }\n}",
+                    "variables": "{\n  \"id\": 1\n}"
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/graphql",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "graphql"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"markInvoicePaid\": {\n      \"id\": 1,\n      \"status\": \"PAID\"\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mark Notification Read (Mutation)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation MarkNotificationRead($id: Int!) {\n  markNotificationRead(id: $id) {\n    id\n    read\n  }\n}",
+                "variables": "{\n  \"id\": 1\n}"
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/graphql",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": "Marque une notification comme lue via GraphQL."
+          },
+          "response": [
+            {
+              "name": "GraphQL Read Notification Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "graphql",
+                  "graphql": {
+                    "query": "mutation MarkNotificationRead($id: Int!) {\n  markNotificationRead(id: $id) {\n    id\n    read\n  }\n}",
+                    "variables": "{\n  \"id\": 1\n}"
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/graphql",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "graphql"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"markNotificationRead\": {\n      \"id\": 1,\n      \"read\": true\n    }\n  }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}

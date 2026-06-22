@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package clinic;
+
+service AppointmentService {
+  rpc CreateAppointment (CreateAppointmentRequest) returns (Appointment);
+  rpc GetAppointment (AppointmentIdRequest) returns (Appointment);
+  rpc ListAppointments (ListAppointmentsRequest) returns (AppointmentList);
+  rpc UpdateAppointmentStatus (UpdateAppointmentStatusRequest) returns (Appointment);
+  rpc DeleteAppointment (AppointmentIdRequest) returns (DeleteResponse);
+}
+
+message DeleteResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message Appointment {
+  int32 id = 1;
+  int32 patient_id = 2;
+  string doctor_name = 3;
+  string specialty = 4;
+  string scheduled_at = 5;
+  string status = 6;
+  string created_at = 7;
+}
+
+message CreateAppointmentRequest {
+  int32 patient_id = 1;
+  string doctor_name = 2;
+  string specialty = 3;
+  string scheduled_at = 4;
+}
+
+message AppointmentIdRequest {
+  int32 id = 1;
+}
+
+message ListAppointmentsRequest {
+  int32 patient_id = 1;
+}
+
+message UpdateAppointmentStatusRequest {
+  int32 id = 1;
+  string status = 2;
+}
+
+message AppointmentList {
+  repeated Appointment appointments = 1;
+}

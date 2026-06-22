@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SOA Clinic Gateway</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f6f7f9;
+        color: #20242a;
+      }
+      main {
+        max-width: 940px;
+        margin: 0 auto;
+        padding: 32px 18px;
+      }
+      section {
+        background: #fff;
+        border: 1px solid #dfe3e8;
+        border-radius: 8px;
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      code {
+        background: #eef1f5;
+        padding: 2px 5px;
+        border-radius: 4px;
+      }
+      pre {
+        overflow: auto;
+        background: #1f2933;
+        color: #e5edf5;
+        padding: 14px;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>SOA Clinic Gateway</h1>
+      <section>
+        <h2>Points d'entrée</h2>
+        <p>REST: <code>/api</code></p>
+        <p>GraphQL: <code>/graphql</code></p>
+      </section>
+      <section>
+        <h2>Scénario Kafka</h2>
+        <p>Créer un rendez-vous publie <code>appointment.created</code>. La facturation consomme cet événement, génère une facture, puis publie <code>invoice.created</code>. Les notifications consomment les deux événements.</p>
+      </section>
+      <section>
+        <h2>Exemple GraphQL</h2>
+        <pre>{
+  patients {
+    id
+    full_name
+    appointments { id status scheduled_at }
+    invoices { id amount status }
+    notifications { id type message read }
+  }
+}</pre>
+      </section>
+    </main>
+  </body>
+</html>

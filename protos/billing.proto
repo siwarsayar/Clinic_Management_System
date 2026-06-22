@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package clinic;
+
+service BillingService {
+  rpc CreateInvoice (CreateInvoiceRequest) returns (Invoice);
+  rpc GetInvoice (InvoiceIdRequest) returns (Invoice);
+  rpc ListInvoices (ListInvoicesRequest) returns (InvoiceList);
+  rpc MarkInvoicePaid (InvoiceIdRequest) returns (Invoice);
+}
+
+message Invoice {
+  int32 id = 1;
+  int32 appointment_id = 2;
+  int32 patient_id = 3;
+  double amount = 4;
+  string status = 5;
+  string created_at = 6;
+}
+
+message CreateInvoiceRequest {
+  int32 appointment_id = 1;
+  int32 patient_id = 2;
+  double amount = 3;
+}
+
+message InvoiceIdRequest {
+  int32 id = 1;
+}
+
+message ListInvoicesRequest {
+  int32 patient_id = 1;
+}
+
+message InvoiceList {
+  repeated Invoice invoices = 1;
+}
