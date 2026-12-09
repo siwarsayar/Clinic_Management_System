@@ -4,7 +4,7 @@
 
 Projet backend en JavaScript/Node.js respectant le cahier des charges Microservices: API Gateway, REST, GraphQL, gRPC, Kafka 4 et bases de donnees separees.
 
-## Architecture claire du projet
+## Architecture du projet
 
 L'application suit une architecture microservices. Le client ne communique jamais directement avec les microservices. Toutes les requetes passent d'abord par l'API Gateway. La Gateway expose deux interfaces pour le client: REST pour les operations classiques et GraphQL pour les requetes flexibles. Ensuite, la Gateway appelle les microservices avec gRPC. Les microservices restent independants et possedent chacun leur propre base SQLite. Kafka 4 est utilise uniquement pour la communication asynchrone entre microservices.
 
