@@ -1,4 +1,6 @@
-# SOA Clinic Microservices
+# Clinic Management System – Microservices Architecture
+
+
 
 Projet backend en JavaScript/Node.js respectant le cahier des charges Microservices: API Gateway, REST, GraphQL, gRPC, Kafka 4 et bases de donnees separees.
 
